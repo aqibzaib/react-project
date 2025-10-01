@@ -23,8 +23,6 @@ function App() {
   }, []);
 
   useEffect(() => {
-  
-
     let clearInterval = setTimeout(() => {
       clearTimeout(clearInterval);
       setFiltered(
@@ -32,7 +30,7 @@ function App() {
           return user.name.toLowerCase().includes(search.toLowerCase());
         })
       );
-    }, [5000]);
+    }, [500]);
   }, [search, users]);
 
   if (loading) {
