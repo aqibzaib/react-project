@@ -23,11 +23,16 @@ function App() {
   }, []);
 
   useEffect(() => {
-    setFiltered(
-      users.filter((user) => {
-        return user.name.toLowerCase().includes(search.toLowerCase());
-      })
-    );
+  
+
+    let clearInterval = setTimeout(() => {
+      clearTimeout(clearInterval);
+      setFiltered(
+        users.filter((user) => {
+          return user.name.toLowerCase().includes(search.toLowerCase());
+        })
+      );
+    }, [5000]);
   }, [search, users]);
 
   if (loading) {
